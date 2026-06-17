@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación IA — Curso de Inteligencia Artificial</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f172a;--teal:#0d9488;--teal2:#14b8a6;
+  --blue:#2563eb;--purple:#7c3aed;--green:#10b981;
+  --amber:#f59e0b;--red:#ef4444;
+  --light:#f8fafc;--light2:#f1f5f9;--light3:#e2e8f0;
+  --text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --r:12px;--r2:8px;
+}
+body{background:var(--light);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;padding-bottom:60px}
+
+.header{background:linear-gradient(135deg,var(--navy) 0%,#0f2d4a 100%);padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(13,148,136,.1)}
+.h-mark{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.h-logo{background:var(--teal);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;padding:4px 10px;border-radius:5px}
+.h-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.h-title{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:#fff;margin-bottom:6px;position:relative}
+.h-title em{color:var(--teal2);font-style:normal}
+.h-sub{font-size:13px;color:#94a3b8;position:relative}
+
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px}
+
+/* Datos */
+.datos-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:20px}
+.datos-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--navy);margin-bottom:4px}
+.datos-sub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+.fg input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r2);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s;color:var(--text);background:#fff}
+.fg input:focus{border-color:var(--teal)}
+
+/* Fase toggle */
+.fase-toggle{display:flex;gap:8px;margin-bottom:20px;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:6px}
+.fase-btn{flex:1;padding:10px;border-radius:var(--r2);border:none;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent}
+.fase-btn.act{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(13,148,136,.3)}
+
+/* Módulo */
+.modulo{background:#fff;border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.mod-head{padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.mod-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.mod-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--navy)}
+.mod-count{font-size:11px;color:var(--muted);margin-left:auto}
+
+/* Pregunta */
+.pregunta{padding:16px 20px;border-bottom:1px solid var(--light3)}
+.pregunta:last-child{border-bottom:none}
+.p-text{font-size:13.5px;color:var(--text);margin-bottom:12px;line-height:1.5}
+.p-num{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.slider-row{display:flex;align-items:center;gap:12px}
+.slider-labels{display:flex;justify-content:space-between;margin-top:4px}
+.slider-label{font-size:10px;color:#94a3b8}
+.slider-wrap{flex:1}
+input[type=range]{width:100%;height:6px;accent-color:var(--teal);cursor:pointer;border-radius:3px}
+.slider-val{width:36px;height:36px;border-radius:8px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;flex-shrink:0;transition:background .2s}
+
+/* Herramientas */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tool-item{padding:14px 20px;border-bottom:1px solid var(--light3);border-right:1px solid var(--light3)}
+.tool-item:nth-child(even){border-right:none}
+.tool-item:nth-last-child(-n+2){border-bottom:none}
+.tool-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tool-icon{font-size:16px}
+
+/* Submit */
+.submit-wrap{margin-top:24px;text-align:center}
+.btn-submit{background:var(--teal);color:#fff;border:none;border-radius:var(--r2);padding:14px 40px;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;cursor:pointer;transition:all .2s;width:100%;max-width:400px}
+.btn-submit:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,148,136,.3)}
+.btn-submit:disabled{background:#94a3b8;transform:none;box-shadow:none;cursor:not-allowed}
+
+/* Success */
+.success{display:none;text-align:center;padding:48px 24px;background:#fff;border:1px solid var(--border);border-radius:var(--r)}
+.success-icon{font-size:56px;margin-bottom:16px}
+.success-title{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:var(--navy);margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.success-score{display:inline-flex;align-items:center;gap:8px;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);border-radius:var(--r);padding:14px 24px;margin:20px 0;font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--teal)}
+
+/* Progress bar top */
+.progress-top{position:fixed;top:0;left:0;right:0;height:3px;background:var(--light3);z-index:200}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:2px;transition:width .3s}
+
+/* Spinner */
+.spinner{width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="progress-top"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<div class="header">
+  <div class="h-mark"><div class="h-logo">OSG</div><div class="h-brand">OutSelling</div></div>
+  <div class="h-title">Evaluación <em>Antes & Después</em></div>
+  <div class="h-sub">Curso de Inteligencia Artificial Aplicada · Club de Golf</div>
+</div>
+
+<div class="wrap">
+
+  <!-- Datos -->
+  <div class="datos-card">
+    <div class="datos-title">Tus datos</div>
+    <div class="datos-sub">Esta información aparecerá en el dashboard del facilitador.</div>
+    <div class="fg"><label>Nombre completo</label><input type="text" id="inp-nombre" placeholder="Ej. Ana López Martínez"></div>
+    <div class="fg"><label>Área / Departamento</label><input type="text" id="inp-area" placeholder="Ej. Recepción, Administración, Eventos..."></div>
+  </div>
+
+  <!-- Fase -->
+  <div class="fase-toggle">
+    <button class="fase-btn act" id="btn-antes" onclick="setFase('antes')">📋 Evaluación ANTES del curso</button>
+    <button class="fase-btn" id="btn-despues" onclick="setFase('despues')">🎯 Evaluación DESPUÉS del curso</button>
+  </div>
+
+  <div id="form-body">
+
+  <!-- BLOQUE 1 -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#0d9488"></div>
+      <div class="mod-name">Módulo 1 — Introducción a la IA</div>
+      <div class="mod-count">3 preguntas</div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 1</div>
+      <div class="p-text">Entiendo qué es la inteligencia artificial y cómo funciona a nivel básico.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q1" oninput="updSlider('q1','sv1')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv1">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 2</div>
+      <div class="p-text">Sé cómo aplicar la IA en mi trabajo diario.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q2" oninput="updSlider('q2','sv2')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv2">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 3</div>
+      <div class="p-text">Me siento cómodo hablando de IA con mi equipo y mis superiores.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q3" oninput="updSlider('q3','sv3')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv3">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 2 -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#2563eb"></div>
+      <div class="mod-name">Módulo 2 — Herramientas Especializadas</div>
+      <div class="mod-count">2 preguntas</div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 4</div>
+      <div class="p-text">Conozco las herramientas de IA más relevantes para mi área de trabajo.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q4" oninput="updSlider('q4','sv4')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv4">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 5</div>
+      <div class="p-text">Sé elegir la herramienta correcta según la tarea que necesito resolver.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q5" oninput="updSlider('q5','sv5')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv5">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 3 -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#7c3aed"></div>
+      <div class="mod-name">Módulo 3 — Ingeniería de Prompts</div>
+      <div class="mod-count">2 preguntas</div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 6</div>
+      <div class="p-text">Redacto instrucciones (prompts) claras para obtener resultados útiles.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q6" oninput="updSlider('q6','sv6')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv6">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 7</div>
+      <div class="p-text">Cuando un resultado no es el esperado, sé cómo mejorar mi prompt.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q7" oninput="updSlider('q7','sv7')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv7">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 4 -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#f59e0b"></div>
+      <div class="mod-name">Módulo 4 — Proyectos y Asistentes Personalizados</div>
+      <div class="mod-count">2 preguntas</div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 8</div>
+      <div class="p-text">Soy capaz de crear un asistente de IA personalizado para mi función.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q8" oninput="updSlider('q8','sv8')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv8">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 9</div>
+      <div class="p-text">Sé estructurar un proyecto o flujo de trabajo usando IA.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q9" oninput="updSlider('q9','sv9')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv9">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 5 -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#ef4444"></div>
+      <div class="mod-name">Módulo 5 — Compliance y Uso Responsable</div>
+      <div class="mod-count">2 preguntas</div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 10</div>
+      <div class="p-text">Conozco los límites éticos y legales del uso de IA en mi empresa.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q10" oninput="updSlider('q10','sv10')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv10">5</div>
+      </div>
+    </div>
+    <div class="pregunta">
+      <div class="p-num">Pregunta 11</div>
+      <div class="p-text">Sé usar IA sin cometer errores de privacidad o seguridad de datos.</div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q11" oninput="updSlider('q11','sv11')">
+          <div class="slider-labels"><span class="slider-label">1 · No lo domino</span><span class="slider-label">10 · Lo domino completamente</span></div>
+        </div>
+        <div class="slider-val" id="sv11">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2 — Herramientas -->
+  <div class="modulo">
+    <div class="mod-head">
+      <div class="mod-dot" style="background:#0f172a"></div>
+      <div class="mod-name">Bloque 2 — Dominio de Herramientas</div>
+      <div class="mod-count">1 = Nunca la he usado · 10 = La uso con confianza</div>
+    </div>
+    <div class="tool-grid">
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">🤖</span>ChatGPT</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q12" oninput="updSlider('q12','sv12')"></div>
+          <div class="slider-val" id="sv12">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">🧠</span>Claude</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q13" oninput="updSlider('q13','sv13')"></div>
+          <div class="slider-val" id="sv13">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">🔍</span>DeepSeek</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q14" oninput="updSlider('q14','sv14')"></div>
+          <div class="slider-val" id="sv14">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">📓</span>NotebookLM</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q15" oninput="updSlider('q15','sv15')"></div>
+          <div class="slider-val" id="sv15">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">💎</span>Gemini</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q16" oninput="updSlider('q16','sv16')"></div>
+          <div class="slider-val" id="sv16">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">⚡</span>Grok</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q17" oninput="updSlider('q17','sv17')"></div>
+          <div class="slider-val" id="sv17">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">🎨</span>Gamma</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q18" oninput="updSlider('q18','sv18')"></div>
+          <div class="slider-val" id="sv18">5</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name"><span class="tool-icon">🎬</span>HeyGen</div>
+        <div class="slider-row">
+          <div class="slider-wrap"><input type="range" min="1" max="10" value="5" id="q19" oninput="updSlider('q19','sv19')"></div>
+          <div class="slider-val" id="sv19">5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /form-body -->
+
+  <div class="submit-wrap">
+    <button class="btn-submit" id="btn-sub" onclick="enviar()">Enviar evaluación →</button>
+  </div>
+
+  <!-- Success -->
+  <div class="success" id="success">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">¡Evaluación enviada!</div>
+    <div class="success-score" id="success-score">Promedio: —</div>
+    <div class="success-sub">Tus respuestas han sido registradas.<br>El facilitador puede ver tu evaluación en tiempo real.</div>
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL = 'https://hcncbmkzhulgclxlmzwn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_LOEx1B7jAQV6GHyr47rlJg_WOp7yOtK';
+let fase = 'antes';
+
+function setFase(f){
+  fase = f;
+  document.getElementById('btn-antes').classList.toggle('act', f==='antes');
+  document.getElementById('btn-despues').classList.toggle('act', f==='despues');
+}
+
+function updSlider(sid, vid){
+  const v = document.getElementById(sid).value;
+  const el = document.getElementById(vid);
+  el.textContent = v;
+  const n = parseInt(v);
+  el.style.background = n <= 3 ? '#ef4444' : n <= 6 ? '#f59e0b' : '#0d9488';
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = 19;
+  let moved = 0;
+  for(let i=1;i<=19;i++){
+    if(parseInt(document.getElementById('q'+i).value) !== 5) moved++;
+  }
+  document.getElementById('prog').style.width = (moved/total*100)+'%';
+}
+
+async function enviar(){
+  const nombre = document.getElementById('inp-nombre').value.trim();
+  const area = document.getElementById('inp-area').value.trim();
+  if(!nombre){ alert('Por favor ingresa tu nombre'); document.getElementById('inp-nombre').focus(); return; }
+
+  const respuestas = {};
+  for(let i=1;i<=19;i++) respuestas['q'+i] = parseInt(document.getElementById('q'+i).value);
+
+  const avg = Object.values(respuestas).reduce((a,b)=>a+b,0)/19;
+
+  const btn = document.getElementById('btn-sub');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Enviando...';
+
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/evaluaciones`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ nombre, empresa: area, fase, respuestas })
+    });
+    if(!resp.ok){ const e = await resp.text(); throw new Error(e); }
+
+    document.getElementById('form-body').style.display='none';
+    document.getElementById('btn-sub').style.display='none';
+    document.querySelector('.fase-toggle').style.display='none';
+    document.querySelector('.datos-card').style.display='none';
+    document.getElementById('success').style.display='block';
+    document.getElementById('success-score').textContent = 'Tu promedio: '+avg.toFixed(1)+' / 10';
+    document.getElementById('prog').style.width='100%';
+  }catch(e){
+    btn.disabled=false;
+    btn.innerHTML='Enviar evaluación →';
+    alert('Error al enviar: '+e.message+'\n\nRevisa que la tabla "evaluaciones" exista en Supabase.');
+  }
+}
+</script>
+</body>
+</html>
